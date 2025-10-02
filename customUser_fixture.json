@@ -1,0 +1,74 @@
+[
+{
+    "model": "users.customuser",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$oxjmChSixJWppc7ex6IcEI$TjRDAbJv9RuJn/NWUGLlu/qBF+5eLWbMKFdeuVfr4Vk=",
+        "last_login": "2025-10-02T01:19:43.398",
+        "is_superuser": true,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2025-09-27T20:10:59.425",
+        "email": "ilya.piltya@mail.ru",
+        "groups": [
+            1
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$MleKuiuRH4xf6DFaeN7fgS$olSuKkfjoH/gZgx5cE7TbJdhTgai9me1wXMMn6tCKjg=",
+        "last_login": "2025-10-02T00:45:30.084",
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2025-09-30T21:21:42.995",
+        "email": "ilya.piltyay@mail.ru",
+        "groups": [
+            1
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 3,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$54ouOazQ1WGg7XwYl3pi3p$VUsZf6LP21JuH4ccms1GL+yw4yML/aZtEc9g+Jdtogo=",
+        "last_login": null,
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2025-10-01T20:40:17.083",
+        "email": "test@example.com",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 4,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$TGrkouAyhMV2f0DMegR6IY$jGgogonTj7lDqhM9zZGZkbSApGfx7QqdfIZNkhigtn4=",
+        "last_login": "2025-10-02T23:23:26.125",
+        "is_superuser": false,
+        "first_name": "",
+        "last_name": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2025-10-02T00:38:56.638",
+        "email": "Petlyay@yandex.ru",
+        "groups": [],
+        "user_permissions": []
+    }
+}
+]

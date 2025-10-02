@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Отзывы пользователей</h1>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">×</span>
+        </button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-light">
+            <tr>
+                <th>Пользователь</th>
+                <th>Сообщение</th>
+                <th>Дата</th>
+                <th>Ответ</th>
+                <th>Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for feedback in feedbacks %}
+            <tr>
+                <td>{{ feedback.user.get_full_name|default:feedback.user.email }}</td>
+                <td>{{ feedback.message }}</td>
+                <td>{{ feedback.date_created }}</td>  <!-- Отображаем дату -->
+                <td>{{ feedback.response|default:"Нет ответа" }}</td>
+                <!-- Отображаем ответ или сообщение "Нет ответа" -->
+                <td>
+                    <form method="post" action="{% url 'reserv:all_feedback_response' feedback.id %}">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <textarea name="response" placeholder="Ваш ответ" class="form-control"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-primary">Ответить</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">Отзывов еще нет.</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .response-form {
+      width: 250px; /* Ширина формы */
+    }
+    .response-form .form-control {
+      height: auto; /* Автоматическая высота textarea */
+    }
+</style>
+
+{% endblock %}

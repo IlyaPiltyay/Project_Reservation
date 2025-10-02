@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-3">Список бронирований</h1>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="thead-light">
+                <tr>
+                    <th>ФИО</th>
+                    <th>Email</th>
+                    <th>Дата и время</th>
+                    <th>Количество</th>
+                    <th>Статус</th>
+                    {% if is_restorator %}
+                    <th>Действия</th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.full_name }}</td>
+                    <td>{{ booking.email }}</td>
+                    <td>{{ booking.data_to_visit }}</td>
+                    <td>{{ booking.count_person }}</td>
+                    <td>{{ booking.get_status_display }}</td>
+                    {% if is_restorator %}
+                    <td>
+                        {% if booking.status == 'created' %}
+                        <form action="{% url 'reserv:confirm_booking' booking.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success btn-sm">Подтвердить</button>
+                        </form>
+                        {% elif booking.status == 'confirmed' %}
+                        <form action="{% url 'reserv:cancel_booking' booking.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-warning btn-sm">Отменить</button>
+                        </form>
+                        {% endif %}
+                        <form action="{% url 'reserv:booking_delete' booking.id %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены?');">Удалить</button>
+                        </form>
+                    </td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-muted">Нет доступных бронирований.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

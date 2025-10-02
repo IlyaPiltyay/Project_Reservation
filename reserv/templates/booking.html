@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Бронирование</h1>
+
+    {% if messages %}
+        <div class="mb-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="mb-3">
+        <form method="GET" action="{% url 'reserv:booking' %}" class="form-inline justify-content-center">
+            <div class="form-group mr-2">
+                <label for="data_to_visit" class="mr-2">Дата и время посещения:</label>
+                <input type="datetime-local" name="data_to_visit" id="data_to_visit" class="form-control" required
+                       value="{{ request.GET.data_to_visit|default:'' }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Проверить доступные места</button>
+        </form>
+    </div>
+
+    {% if available_seats is not none %}
+    <div class="alert alert-info text-center" role="alert">
+        Доступные места на выбранную дату: {{ available_seats }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'reserv:booking' %}" class="mt-4">
+        {% csrf_token %}
+
+        <input type="hidden" name="data_to_visit" value="{{ request.GET.data_to_visit }}">
+
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.email.errors|join:", " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.full_name.label_tag }}
+            {{ form.full_name }}
+            {% if form.full_name.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.full_name.errors|join:", " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.phone_number.label_tag }}
+            {{ form.phone_number }}
+            {% if form.phone_number.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.phone_number.errors|join:", " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.count_person.label_tag }}
+            {{ form.count_person }}
+            {% if form.count_person.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.count_person.errors|join:", " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.comment.label_tag }}
+            {{ form.comment }}
+            {% if form.comment.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.comment.errors|join:", " }}
+                </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block">Создать бронирование</button>
+    </form>
+</div>
+{% endblock %}
