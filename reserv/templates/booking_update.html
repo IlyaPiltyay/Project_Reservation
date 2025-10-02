@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Изменение статуса бронирования</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <!-- Если есть ошибка для email, выводим ее -->
+    {% if form.email.errors %}
+        <div class="alert alert-danger">
+            <strong>Ошибка:</strong> {{ form.email.errors|join:", " }}
+        </div>
+    {% endif %}
+
+    <button type="submit">Обновить статус</button>
+</form>
+
+<a href="{% url 'reserv:booking_list' %}" class="btn btn-primary">Назад к списку</a>
+{% endblock %}
+

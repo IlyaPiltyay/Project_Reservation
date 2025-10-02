@@ -1,0 +1,146 @@
+[
+{
+    "model": "reserv.booking",
+    "pk": 33,
+    "fields": {
+        "user": null,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "Илья",
+        "phone_number": "89997926469",
+        "count_person": 10,
+        "data_to_visit": "2025-12-31T22:33:00",
+        "comment": "",
+        "status": "cancelled",
+        "created_at": "2025-10-01T22:34:10.104",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 43,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "ммммпп",
+        "phone_number": "89997926469",
+        "count_person": 10,
+        "data_to_visit": "2025-10-18T16:36:00",
+        "comment": "п",
+        "status": "confirmed",
+        "created_at": "2025-10-02T13:36:14.290",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 44,
+    "fields": {
+        "user": null,
+        "email": "ivan@example.com",
+        "full_name": "Иван Иванов",
+        "phone_number": "+79991234567",
+        "count_person": 3,
+        "data_to_visit": "2025-10-09T13:44:18.450",
+        "comment": "Требуется столик у окна.",
+        "status": "confirmed",
+        "created_at": "2025-10-02T13:44:27.049",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 45,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "444",
+        "phone_number": "89997926469",
+        "count_person": 2,
+        "data_to_visit": "2025-10-02T19:05:00",
+        "comment": "2",
+        "status": "cancelled",
+        "created_at": "2025-10-02T14:05:42.847",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 46,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "мммм",
+        "phone_number": "89997926469",
+        "count_person": 3,
+        "data_to_visit": "2025-10-02T20:06:00",
+        "comment": "тест1",
+        "status": "cancelled",
+        "created_at": "2025-10-02T14:06:24.318",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 47,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "мммм",
+        "phone_number": "89997926469",
+        "count_person": 3,
+        "data_to_visit": "2025-10-02T19:29:00",
+        "comment": "",
+        "status": "created",
+        "created_at": "2025-10-02T14:29:19.552",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 48,
+    "fields": {
+        "user": null,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "444",
+        "phone_number": "89997926469",
+        "count_person": 11,
+        "data_to_visit": "2025-10-02T18:28:00",
+        "comment": "тест",
+        "status": "cancelled",
+        "created_at": "2025-10-02T18:23:40.385",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 49,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "мммм",
+        "phone_number": "89997926469",
+        "count_person": 3,
+        "data_to_visit": "2025-10-10T23:23:00",
+        "comment": "тест",
+        "status": "created",
+        "created_at": "2025-10-02T23:23:40.654",
+        "is_active": true
+    }
+},
+{
+    "model": "reserv.booking",
+    "pk": 50,
+    "fields": {
+        "user": 4,
+        "email": "Petlyay@yandex.ru",
+        "full_name": "ДР",
+        "phone_number": "89997926469",
+        "count_person": 3,
+        "data_to_visit": "2025-10-11T23:24:00",
+        "comment": "Стол с диваном",
+        "status": "created",
+        "created_at": "2025-10-02T23:24:28.710",
+        "is_active": true
+    }
+}
+]
